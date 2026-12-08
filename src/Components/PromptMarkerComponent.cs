@@ -3,7 +3,6 @@ using HarmonyLib;
 
 namespace Silksong.SwitchLanguageInGame.Components;
 
-[HarmonyPatch]
 public class PromptMarkerComponent : PluginComponent {
     private static readonly ConditionalWeakTable<PromptMarker, string> labelNameTable = new();
 
@@ -11,10 +10,13 @@ public class PromptMarkerComponent : PluginComponent {
         SwitchComponent.AfterLanguageSwitched += _ => UpdateText();
     }
 
-    [HarmonyPatch(typeof(PromptMarker), nameof(PromptMarker.SetLabel))]
-    [HarmonyPostfix]
-    private static void PromptMarkerSetLabel(PromptMarker __instance, string labelName) {
-        labelNameTable.AddOrUpdate(__instance, labelName);
+    [HarmonyPatch]
+    private static class Patches {
+        [HarmonyPatch(typeof(PromptMarker), nameof(PromptMarker.SetLabel))]
+        [HarmonyPostfix]
+        private static void PromptMarkerSetLabel(PromptMarker __instance, string labelName) {
+            labelNameTable.AddOrUpdate(__instance, labelName);
+        }
     }
 
     private static void UpdateText() {

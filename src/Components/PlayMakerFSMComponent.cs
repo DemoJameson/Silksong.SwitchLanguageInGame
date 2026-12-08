@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using BepInEx;
@@ -8,7 +8,6 @@ using MonoMod.Utils;
 
 namespace Silksong.SwitchLanguageInGame.Components;
 
-[HarmonyPatch]
 [PluginComponentPriority(int.MaxValue)]
 public class PlayMakerFSMComponent : PluginComponent {
     private static List<WeakReference<PlayMakerFSM>> playMakerFSMList = [];
@@ -27,16 +26,19 @@ public class PlayMakerFSMComponent : PluginComponent {
         dynData.Set(nameof(itemListControl), itemListControl);
     }
 
-    [HarmonyPatch(typeof(PlayMakerFSM), nameof(PlayMakerFSM.Awake))]
-    [HarmonyPostfix]
-    private static void PlayMakerFSMAwake(PlayMakerFSM __instance) {
-        if (__instance.GetName() == "Item List" && __instance.FsmName == "Item List Control") {
-            itemListControl = new WeakReference<PlayMakerFSM>(__instance);
-        }
+    [HarmonyPatch]
+    private static class Patches {
+        [HarmonyPatch(typeof(PlayMakerFSM), nameof(PlayMakerFSM.Awake))]
+        [HarmonyPostfix]
+        private static void PlayMakerFSMAwake(PlayMakerFSM __instance) {
+            if (__instance.GetName() == "Item List" && __instance.FsmName == "Item List Control") {
+                itemListControl = new WeakReference<PlayMakerFSM>(__instance);
+            }
 
-        foreach (var state in __instance.FsmStates) {
-            if (state.Actions.OfType<SetTextMeshProText>().Any()) {
-                playMakerFSMList.Add(new WeakReference<PlayMakerFSM>(__instance));
+            foreach (var state in __instance.FsmStates) {
+                if (state.Actions.OfType<SetTextMeshProText>().Any()) {
+                    playMakerFSMList.Add(new WeakReference<PlayMakerFSM>(__instance));
+                }
             }
         }
     }

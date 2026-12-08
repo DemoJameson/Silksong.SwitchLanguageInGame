@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using Silksong.SwitchLanguageInGame.Configs;
 using Silksong.SwitchLanguageInGame.Extensions;
 using Silksong.SwitchLanguageInGame.Utils;
@@ -8,7 +7,6 @@ using TeamCherry.Localization;
 
 namespace Silksong.SwitchLanguageInGame.Components;
 
-[HarmonyPatch]
 public class ShortcutComponent : PluginComponent {
     private List<LanguageCode> availableLanguages = [];
 

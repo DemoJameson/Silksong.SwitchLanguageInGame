@@ -10,18 +10,23 @@ using UnityEngine.UI;
 
 namespace Silksong.SwitchLanguageInGame.Components;
 
-[HarmonyPatch]
 public class SwitchComponent : PluginComponent {
     public static event Action<LanguageCode>? AfterLanguageSwitched;
 
     private void Start() {
-        Plugin.HarmonyInstance?.PatchAll(typeof(SwitchComponent));
-        LanguageDoSwitchPostfix();
+        OnLanguageSwitched();
     }
-    
-    [HarmonyPatch(typeof(Language), nameof(Language.SwitchLanguage), [typeof(LanguageCode)])]
-    [HarmonyPostfix]
-    private static void LanguageDoSwitchPostfix() {
+
+    [HarmonyPatch]
+    private static class Patches {
+        [HarmonyPatch(typeof(Language), nameof(Language.SwitchLanguage), [typeof(LanguageCode)])]
+        [HarmonyPostfix]
+        private static void LanguageDoSwitchPostfix() {
+            OnLanguageSwitched();
+        }
+    }
+
+    private static void OnLanguageSwitched() {
         PluginConfig.SelectedLanguage.Value = Language._currentLanguage.ToWord();
         LanguageUtils.AddReversedEntrySheets();
 

@@ -15,7 +15,8 @@ public static class LanguageExtension {
             LanguageCode.KO => "Korean",
             LanguageCode.PT => "Portuguese",
             LanguageCode.RU => "Russian",
-            LanguageCode.ZH => "Chinese",
+            LanguageCode.ZH => "Simplified Chinese",
+            LanguageCode.ZH_TW => "Traditional Chinese",
             _ => languageCode.ToString()
         };
     }

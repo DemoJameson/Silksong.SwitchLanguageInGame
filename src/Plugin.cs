@@ -5,6 +5,7 @@ using HarmonyLib;
 
 namespace Silksong.SwitchLanguageInGame;
 
+[BepInDependency("org.silksong-modding.modmenu")]
 [BepInAutoPlugin(id: "com.demojameson.switchlanguageingame", name: "Switch Language in Game")]
 public partial class Plugin : BaseUnityPlugin {
     public static Plugin Instance { get; private set; } = null!;

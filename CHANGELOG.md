@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+* feat: support Traditional Chinese
+* feat: reverse the configs order
+* feat: use ModMenu for in-game configuration
+
 ## 1.4.0
 * feat: Allow shortcut key works at title menu
 

@@ -16,9 +16,9 @@ You can also edit the configuration file located at `BepInEx\config\com.demojame
 
 ## To install
 
-### Thunderstore
+### Cogfly
 
-Thunderstore installs BepInEx and ModMenu automatically.
+Install via [Cogfly](https://github.com/Nix-main/Cogfly).
 
 ### Manual
 
@@ -27,7 +27,7 @@ Thunderstore installs BepInEx and ModMenu automatically.
 3. Install [ModMenu](https://thunderstore.io/c/hollow-knight-silksong/p/silksong_modding/ModMenu) and its required dependencies.
 4. Copy the plugin DLL into `Hollow Knight Silksong\BepInEx\plugins`.
 
-Manual installation does not integrate with Thunderstore mod managers.
+Manual installation does not integrate with Cogfly mod managers.
 
 ## Source
 GitHub: [https://github.com/DemoJameson/Silksong.SwitchLanguageInGame](https://github.com/DemoJameson/Silksong.SwitchLanguageInGame)
